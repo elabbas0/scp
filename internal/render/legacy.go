@@ -157,7 +157,8 @@ func convertWikidot(src string) (string, Meta) {
 					}
 				}
 				if m := clearRe.FindStringSubmatch(attr(bar, "class")); m != nil {
-					meta.Clearance, _ = strconv.Atoi(m[1])
+					n, _ := strconv.Atoi(m[1])
+					meta.Clearance = clamp(n, 0, 5)
 				}
 				meta.Item = text(byClass(c, "number"))
 				if x := byClass(c, "contain-class"); x != nil {
