@@ -1,0 +1,14 @@
+{{define "main"}}{{$d := .D}}
+<div class="wrap narrow">
+ <h1 class="h">Log in</h1>
+ <p class="sub">Present your designation and passphrase.</p>
+ {{with $d.Error}}<p class="err" role="alert">{{.}}</p>{{end}}
+ <form method="post" action="/_/login" class="form">
+  <input type="hidden" name="next" value="{{$d.Next}}">
+  <label>Designation <input name="name" value="{{$d.Name}}" autocomplete="username" required autofocus autocapitalize="off" spellcheck="false"></label>
+  <label>Passphrase <input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn">Log in</button>
+ </form>
+ <p class="aside">No clearance yet? <a href="/_/register">Request it</a>.</p>
+</div>
+{{end}}

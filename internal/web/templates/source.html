@@ -1,0 +1,9 @@
+{{define "main"}}{{$d := .D}}{{$p := $d.P}}
+<div class="wrap wide">
+ <p class="crumbs"><a href="/{{$p.Slug}}">{{$p.Title}}</a> · <a href="/{{$p.Slug}}/history">History</a></p>
+ <h1 class="h">Source, revision {{$d.Rev.Rev}}</h1>
+ <p class="sub">{{if eq $d.Rev.Format "html"}}HTML imported from the SCP Wiki{{else}}SCP Markdown{{end}} · {{$d.Rev.User}}, {{datetime $d.Rev.At}}</p>
+ <pre class="src">{{$d.Rev.Source}}</pre>
+ {{with $d.Rev.CSS}}<h2 class="sec">Page stylesheet</h2><pre class="src">{{.}}</pre>{{end}}
+</div>
+{{end}}

@@ -1,0 +1,6 @@
+{{define "main"}}
+<div class="wrap">
+ <h1 class="h">Tags</h1>
+ <ul class="tags big">{{range .D.Tags}}<li><a href="/_/tag/{{.Tag}}">{{.Tag}} <small>{{num .N}}</small></a></li>{{end}}</ul>
+</div>
+{{end}}

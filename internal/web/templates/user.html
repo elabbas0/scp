@@ -1,0 +1,16 @@
+{{define "main"}}{{$d := .D}}{{$u := $d.U}}
+<div class="wrap">
+ <section class="idcard" aria-label="Personnel file">
+  {{template "logo"}}
+  <div>
+   <p class="idcard-k">Personnel file{{if $u.Banned}} · Suspended{{end}}</p>
+   <p class="idcard-n">{{$u.Name}}</p>
+   <p class="idcard-l">Level {{$u.Level}} · {{levelName $u.Level}}</p>
+   <p class="idcard-d">On file since {{date $u.CreatedAt}}</p>
+  </div>
+ </section>
+ {{with $u.Bio}}<p class="bio">{{.}}</p>{{end}}
+ <h2 class="sec">Pages created</h2>
+ {{if $d.Pages}}{{template "rows" $d.Pages}}{{else}}<p class="empty">None yet.</p>{{end}}
+</div>
+{{end}}

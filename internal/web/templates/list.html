@@ -1,0 +1,15 @@
+{{define "main"}}{{$d := .D}}
+<div class="wrap">
+{{if eq $d.Kind "search"}}
+ <h1 class="h">Search</h1>
+ <form class="big-find" action="/_/search" role="search"><input name="q" type="search" value="{{$d.Q}}" aria-label="Search the archive" autofocus enterkeyhint="search"><button class="btn">Search</button></form>
+ {{if $d.Q}}{{if $d.Rows}}{{template "rows" $d.Rows}}{{else}}<p class="empty">Nothing in the archive matches “{{$d.Q}}”. Either it does not exist, or you are not cleared to know that it does.</p>{{end}}{{end}}
+{{else}}
+ <h1 class="h">{{$d.Heading}}</h1>
+ <p class="sub">{{num $d.Total}} pages</p>
+ {{if eq $d.Kind "list"}}<p class="sorts">Sort by <a href="{{$d.Self}}?sort=top"{{if eq $d.Sort "top"}} aria-current="true"{{end}}>rating</a><a href="{{$d.Self}}?sort=new"{{if eq $d.Sort "new"}} aria-current="true"{{end}}>newest</a><a href="{{$d.Self}}?sort=updated"{{if eq $d.Sort "updated"}} aria-current="true"{{end}}>last updated</a><a href="{{$d.Self}}?sort=title"{{if eq $d.Sort "title"}} aria-current="true"{{end}}>title</a></p>{{end}}
+ {{if $d.Rows}}{{template "rows" $d.Rows}}{{else}}<p class="empty">No pages here yet.</p>{{end}}
+{{end}}
+ {{template "pager" $d}}
+</div>
+{{end}}

@@ -1,0 +1,14 @@
+{{define "main"}}{{$d := .D}}
+<div class="wrap narrow">
+ <h1 class="h">Request clearance</h1>
+ <p class="sub">New personnel start at Level 1 (Confidential): you can vote and draft pages in the <code>sandbox:</code> namespace. Command staff raise clearance as your work is reviewed.</p>
+ {{with $d.Error}}<p class="err" role="alert">{{.}}</p>{{end}}
+ <form method="post" action="/_/register" class="form">
+  <label>Designation <input name="name" value="{{$d.Name}}" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{2,31}" autocapitalize="off" spellcheck="false"><small>3–32 letters, digits, dots, dashes or underscores.</small></label>
+  <label>Passphrase <input name="password" type="password" autocomplete="new-password" required minlength="10"><small>At least 10 characters.</small></label>
+  <label>Repeat passphrase <input name="password2" type="password" autocomplete="new-password" required minlength="10"></label>
+  <label class="check"><input type="checkbox" name="nda" required> I accept the Foundation non-disclosure agreement and the CC BY-SA 3.0 licence for anything I write here.</label>
+  <button class="btn">Submit request</button>
+ </form>
+</div>
+{{end}}

@@ -1,0 +1,14 @@
+{{define "main"}}{{$d := .D}}{{$p := $d.P}}
+<div class="wrap">
+ <p class="crumbs"><a href="/{{$p.Slug}}">{{$p.Title}}</a></p>
+ <h1 class="h">History</h1>
+ <p class="sub">{{len $d.Revs}} revisions</p>
+ <ol class="revs">{{range $d.Revs}}<li>
+  <span class="rv">r{{.Rev}}</span>
+  <span class="rv-w">{{if .UserID}}<a href="/_/user/{{.User}}">{{.User}}</a>{{else}}{{.User}}{{end}}</span>
+  <time datetime="{{iso .At}}" title="{{datetime .At}}">{{ago .At}}</time>
+  <span class="rv-c">{{.Comment}}</span>
+  <span class="rv-a"><a href="/{{$p.Slug}}/source?rev={{.Rev}}">source</a>{{if gt .Rev 1}}<a href="/{{$p.Slug}}/diff?a={{add .Rev -1}}&amp;b={{.Rev}}">changes</a>{{end}}{{if and $d.CanRevert (ne .Rev $p.Rev)}}<form method="post" action="/{{$p.Slug}}/revert"><input type="hidden" name="rev" value="{{.Rev}}"><button class="linkish">revert</button></form>{{end}}</span>
+ </li>{{end}}</ol>
+</div>
+{{end}}

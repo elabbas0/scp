@@ -1,0 +1,20 @@
+{{define "main"}}{{$d := .D}}
+<section class="kill">
+ <div class="kill-in">
+  <div class="kill-agent">{{agent $d.Slug 300}}</div>
+  <div class="kill-text">
+   {{if $d.Terminal}}
+   <p class="kill-k">O5 Command terminal</p>
+   <h1>Unauthorised access</h1>
+   <p>This terminal accepts O5 Council and site command credentials only. Your attempt has been logged with your network address. Remain where you are.</p>
+   {{else}}
+   <p class="kill-k">Access denied</p>
+   <h1>Level {{$d.Need}} clearance required</h1>
+   <p>This file is protected by a visual memetic kill agent keyed to Level {{$d.Need}} ({{levelName $d.Need}}) credentials. The agent has been withheld from your display. Further attempts to view it are logged.</p>
+   {{end}}
+   <p class="kill-you">Your clearance: Level {{.Level}} · {{levelName .Level}}</p>
+   <p class="kill-a">{{if not .User}}<a class="btn" href="/_/login?next={{.Path}}">Log in</a> {{end}}<a href="/">Return to the archive</a></p>
+  </div>
+ </div>
+</section>
+{{end}}

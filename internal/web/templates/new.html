@@ -1,0 +1,10 @@
+{{define "main"}}
+<div class="wrap narrow">
+ <h1 class="h">New page</h1>
+ <p class="sub">{{if ge .Level 2}}Name the page. Item files use their number, like <code>scp-9213</code>.{{else}}At Level 1 you can draft in the sandbox. Names must start with <code>sandbox:</code>.{{end}}</p>
+ <form action="/_/new" class="form">
+  <label>Page name <input name="name" required spellcheck="false" autocapitalize="off" value="{{if lt .Level 2}}sandbox:{{end}}" placeholder="scp-9213"></label>
+  <button class="btn">Continue</button>
+ </form>
+</div>
+{{end}}

@@ -1,0 +1,14 @@
+{{define "main"}}{{$d := .D}}
+<div class="wrap">
+ <h1 class="h">Recent changes</h1>
+ <p class="sub">Edits made on this site. Imported history stays with the original wiki.</p>
+ {{if $d.Changes}}<ol class="revs">{{range $d.Changes}}<li>
+  <span class="rv">r{{.Rev}}</span>
+  <span class="rv-p">{{if le .MinLvl $d.Level}}<a href="/{{.Slug}}">{{.Title}}</a>{{else}}<span class="xp">[REDACTED]</span>{{end}}</span>
+  <span class="rv-w"><a href="/_/user/{{.User}}">{{.User}}</a></span>
+  <time datetime="{{iso .At}}">{{ago .At}}</time>
+  <span class="rv-c">{{if le .MinLvl $d.Level}}{{.Comment}}{{end}}</span>
+ </li>{{end}}</ol>{{else}}<p class="empty">No edits yet. The archive is exactly as it was found.</p>{{end}}
+ {{if or (gt $d.Page 1) $d.More}}<nav class="pager">{{if gt $d.Page 1}}<a href="?p={{add $d.Page -1}}">Newer</a>{{end}}<span>Page {{$d.Page}}</span>{{if $d.More}}<a href="?p={{add $d.Page 1}}">Older</a>{{end}}</nav>{{end}}
+</div>
+{{end}}

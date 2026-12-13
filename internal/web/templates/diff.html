@@ -1,0 +1,8 @@
+{{define "main"}}{{$d := .D}}{{$p := $d.P}}
+<div class="wrap wide">
+ <p class="crumbs"><a href="/{{$p.Slug}}">{{$p.Title}}</a> · <a href="/{{$p.Slug}}/history">History</a></p>
+ <h1 class="h">Revision {{$d.A.Rev}} → {{$d.B.Rev}}</h1>
+ <p class="sub"><span class="add">+{{$d.Add}}</span> <span class="del">−{{$d.Del}}</span> lines · {{$d.B.User}}, {{ago $d.B.At}}{{with $d.B.Comment}} · “{{.}}”{{end}}</p>
+ <div class="scroll"><table class="diff"><tbody>{{range $d.Lines}}{{if eq .Op 126}}<tr class="gap"><td colspan="3">⋯</td></tr>{{else}}<tr class="{{if eq .Op 43}}ins{{else if eq .Op 45}}rem{{end}}"><td class="ln">{{if .A}}{{.A}}{{end}}</td><td class="ln">{{if .B}}{{.B}}{{end}}</td><td class="tx">{{.Text}}</td></tr>{{end}}{{end}}</tbody></table></div>
+</div>
+{{end}}

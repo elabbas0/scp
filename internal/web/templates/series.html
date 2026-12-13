@@ -1,0 +1,14 @@
+{{define "main"}}{{$d := .D}}
+<div class="wrap">
+ <nav class="series-nav scroll" aria-label="Series">{{range $d.Series}}<a href="/_/series/{{.Key}}"{{if eq .Key $d.Key}} aria-current="page"{{end}}>{{if le (len .Key) 2}}{{roman .Key}}{{else}}{{.Name}}{{end}}</a>{{end}}</nav>
+ <h1 class="h">{{$d.Name}}</h1>
+ <p class="sub">{{$d.Range}} · {{num $d.Count}} files</p>
+ {{if $d.Groups}}
+ {{if gt (len $d.Groups) 1}}<p class="jump scroll">{{range $i, $g := $d.Groups}}<a href="#g{{$i}}">{{$g.Label}}</a>{{end}}</p>{{end}}
+ {{range $i, $g := $d.Groups}}
+  {{with $g.Label}}<h2 class="grp" id="g{{$i}}">{{.}}</h2>{{end}}
+  <ol class="idx">{{range $g.Rows}}<li><a href="/{{.Slug}}"><span class="idx-n">{{.Title}}</span><span class="idx-t">{{if .Subtitle}}{{.Subtitle}}{{else}}<span class="xp">[ACCESS RESTRICTED]</span>{{end}}</span></a><span class="idx-m">{{if .ObjClass}}<span class="cl c-{{cls .ObjClass}}">{{.ObjClass}}</span>{{end}}<span class="rt">{{signed .Rating}}</span></span></li>{{end}}</ol>
+ {{end}}
+ {{else}}<p class="empty">No files have been entered in this series.</p>{{end}}
+</div>
+{{end}}

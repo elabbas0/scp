@@ -1,0 +1,8 @@
+{{define "main"}}{{$d := .D}}
+<div class="wrap narrow nf">
+ <p class="code">404</p>
+ <h1 class="h">There is no file named <span class="mono">{{$d.Slug}}</span></h1>
+ <p class="sub" data-amnestic>It may have been expunged, renamed, or never existed. If you remember it existing, report to your site's medical wing for a Class-A amnestic.</p>
+ <p class="aside">{{if $d.CanCreate}}<a class="btn" href="/{{$d.Slug}}/edit">Create this page</a> {{end}}<a href="/_/search?q={{$d.Slug}}">Search for it</a> · <a href="/">Return to the archive</a></p>
+</div>
+{{end}}

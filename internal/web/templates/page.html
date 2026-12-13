@@ -1,0 +1,67 @@
+{{define "head"}}{{with .D.CSS}}<style>{{.}}</style>{{end}}{{end}}
+{{define "main"}}{{$p := .D.P}}{{$m := $p.Meta}}
+<div class="wrap">
+<article class="page{{if $m.Memetic}} gated{{end}}" id="page" data-slug="{{$p.Slug}}">
+{{if and (eq $p.Kind "scp") (or $m.Class $m.Item)}}
+ <header class="file">
+  <div class="file-top">
+   <p class="crumbs"><a href="/_/series/{{or $p.Series "1"}}">{{if $p.Series}}{{with roman $p.Series}}Series {{.}}{{end}}{{else}}Anomalies{{end}}</a></p>
+   {{if $m.Clearance}}<p class="meter" title="Clearance level {{$m.Clearance}}, {{levelName $m.Clearance}}"><span class="meter-k">Level {{$m.Clearance}}</span>{{range seq 1 5}}<i{{if le . $m.Clearance}} class="on"{{end}}></i>{{end}}<span class="meter-n">{{levelName $m.Clearance}}</span></p>{{end}}
+  </div>
+  <h1 class="page-title">{{or $m.Item $p.Title}}</h1>
+  {{with $p.Subtitle}}<p class="page-sub">{{.}}</p>{{end}}
+  <dl class="file-grid">
+   <div class="c-{{cls $m.Class}}"><dt>{{if or $m.Disruption $m.Risk $m.Secondary}}Containment class{{else}}Object class{{end}}</dt><dd><i class="mk" aria-hidden="true"></i>{{or $m.Class "Unassigned"}}</dd></div>
+   {{with $m.Secondary}}<div><dt>Secondary class</dt><dd>{{.}}</dd></div>{{end}}
+   {{with $m.Disruption}}<div><dt>Disruption class</dt><dd>{{.}}</dd></div>{{end}}
+   {{with $m.Risk}}<div><dt>Risk class</dt><dd>{{.}}</dd></div>{{end}}
+  </dl>
+ </header>
+{{else}}
+ <header class="plain">
+  <p class="crumbs"><a href="/_/list/{{$p.Kind}}">{{kindName $p.Kind}}</a></p>
+  <h1 class="page-title">{{$p.Title}}</h1>
+  {{with $p.Subtitle}}<p class="page-sub">{{.}}</p>{{end}}
+ </header>
+{{end}}
+ <div class="pbar">
+  <form class="vote" method="post" action="/{{$p.Slug}}/vote" data-vote>
+   <button name="v" value="1" class="up{{if eq .D.Vote 1}} on{{end}}" aria-label="Vote up"{{if not .D.CanVote}} disabled title="Log in to vote"{{end}}>+</button>
+   <output class="score" title="Rating">{{signed $p.Rating}}</output>
+   <button name="v" value="-1" class="down{{if eq .D.Vote -1}} on{{end}}" aria-label="Vote down"{{if not .D.CanVote}} disabled title="Log in to vote"{{end}}>−</button>
+  </form>
+  <p class="by">{{with $p.Author}}by <a href="/_/author/{{.}}">{{.}}</a> · {{end}}<time datetime="{{iso $p.CreatedAt}}">{{date $p.CreatedAt}}</time></p>
+  <p class="acts">{{if .D.CanEdit}}<a href="/{{$p.Slug}}/edit">Edit</a>{{end}}{{if .D.Inspect}}<a href="/{{$p.Slug}}/history">History</a><a href="/{{$p.Slug}}/source">Source</a>{{end}}</p>
+ </div>
+ {{if .D.Restrict}}<p class="restricted">Parts of this file are above your clearance. {{if not .User}}<a href="/_/login?next=/{{$p.Slug}}">Log in</a> for access.{{end}}</p>{{end}}
+ {{if $m.Memetic}}<div class="gate" data-gate>
+  {{agent $p.Slug 200}}
+  <div>
+   <p class="gate-k">Cognitohazard warning</p>
+   <p>This document carries a visual memetic kill agent. Reading past this notice without current inoculation causes fatal cardiac arrest within thirty seconds.</p>
+   <p class="gate-a"><button type="button" class="btn" data-pass>I have been inoculated</button> <a href="/">Leave this file</a></p>
+  </div>
+ </div>{{end}}
+ <div class="page-body" id="page-content">{{.D.HTML}}</div>
+ <footer class="page-foot">
+  {{with $p.Tags}}<ul class="tags" aria-label="Tags">{{range .}}{{if not (eq (slice . 0 1) "_")}}<li><a href="/_/tag/{{.}}">{{.}}</a></li>{{end}}{{end}}</ul>{{end}}
+  {{if $p.Origin}}<p class="cite">“{{$p.Title}}”{{with $p.Author}} by {{.}}{{end}}, from the SCP Wiki. Source: <a href="{{$p.Origin}}" rel="noopener nofollow">{{$p.Origin}}</a>. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener">CC BY-SA 3.0</a>.{{if gt $p.LocalEdits 0}} Modified here since import.{{end}}</p>
+  {{else}}<p class="cite">“{{$p.Title}}”{{with $p.Author}} by {{.}}{{end}}. Licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener">CC BY-SA 3.0</a>.</p>{{end}}
+  <p class="rev">Revision {{$p.Rev}} · updated <time datetime="{{iso $p.UpdatedAt}}">{{ago $p.UpdatedAt}}</time>{{if $p.Locked}} · locked{{end}}{{if $p.MinLevel}} · Level {{$p.MinLevel}} file{{end}}</p>
+ </footer>
+ {{if .D.Mod}}<details class="mod"><summary>Page settings</summary>
+  <form method="post" action="/{{$p.Slug}}/settings" class="grid-form">
+   <label>Minimum clearance to view <select name="min_level">{{range seq 0 .Level}}<option value="{{.}}"{{if eq . $p.MinLevel}} selected{{end}}>Level {{.}} · {{levelName .}}</option>{{end}}</select></label>
+   <label>Kind <select name="kind">{{range .D.Kinds}}<option{{if eq . $p.Kind}} selected{{end}}>{{.}}</option>{{end}}</select></label>
+   <label>Rename to <input name="rename" value="{{$p.Slug}}" spellcheck="false"></label>
+   <label class="check"><input type="checkbox" name="locked"{{if $p.Locked}} checked{{end}}> Locked (Level 4+ may edit)</label>
+   <button class="btn">Save settings</button>
+  </form>
+  <form method="post" action="/{{$p.Slug}}/delete" class="grid-form danger">
+   <label>Type <b>{{$p.Slug}}</b> to delete this page <input name="confirm" spellcheck="false" autocomplete="off"></label>
+   <button class="btn warn">Delete page</button>
+  </form>
+ </details>{{end}}
+</article>
+</div>
+{{end}}

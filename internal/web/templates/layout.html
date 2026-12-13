@@ -1,0 +1,48 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{if .Title}}{{.Title}} — {{end}}{{.Site}}</title>
+{{with .Desc}}<meta name="description" content="{{.}}">{{end}}
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="/_/s/logo.svg?v={{.Ver}}" type="image/svg+xml">
+<link rel="stylesheet" href="/_/s/site.css?v={{.Ver}}">
+<script src="/_/s/site.js?v={{.Ver}}" defer></script>
+<noscript><style>.memetic-body,.gated .page-body{display:block!important}.memetic-gate,.gate{display:none!important}</style></noscript>
+{{block "head" .}}{{end}}
+</head>
+<body class="{{.Body}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <div class="top-in">
+  <a class="brand" href="/" aria-label="SCP Foundation, home">{{template "logo"}}<span>SCP Foundation</span></a>
+  <form class="find" action="/_/search" role="search">
+   <input name="q" type="search" value="{{.Query}}" placeholder="Search, or type a number" aria-label="Search the archive" autocomplete="off" enterkeyhint="search">
+  </form>
+  <div class="who">{{if .User}}<a class="badge" href="/_/account" title="Level {{.Level}}, {{levelName .Level}}"><b>L{{.Level}}</b><span>{{.User.Name}}</span></a>{{else}}<a class="login" href="/_/login?next={{.Path}}">Log in</a>{{end}}</div>
+ </div>
+ <nav class="nav" aria-label="Sections"><div class="nav-in">
+  <a href="/_/series/1">Series</a><a href="/_/list/tale">Tales</a><a href="/_/list/goi">Groups of interest</a><a href="/_/list/hub">Hubs</a><a href="/_/tags">Tags</a><a href="/_/recent">Recent changes</a><a href="/_/random" rel="nofollow">Random file</a>{{if .User}}<a href="/_/new">New page</a>{{end}}{{if ge .Level 4}}<a class="cmd" href="/_/o5">{{if ge .Level 5}}O5 Command{{else}}Site Command{{end}}</a>{{end}}
+ </div></nav>
+</header>
+<main id="main">{{template "main" .}}</main>
+<footer class="foot"><div class="foot-in">
+ <div class="foot-brand">{{template "logo"}}<p><b>SCP Foundation</b><br>Secure. Contain. Protect.</p></div>
+ <p class="foot-lic">Content derived from the <a href="https://scpwiki.com" rel="noopener">SCP Wiki</a> is the work of its credited authors and is licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener">CC BY-SA 3.0</a>. Contributions made here are released under the same licence.</p>
+ <nav class="foot-nav" aria-label="Site"><a href="/_/help">Writing guide</a><a href="/_/list/all?sort=updated">All pages</a><a href="/_/register">Request clearance</a>{{if .User}}<form method="post" action="/_/logout"><button class="linkish">Log out</button></form>{{end}}</nav>
+ <p class="status" data-status>Containment status: nominal.</p>
+</div></footer>
+</body>
+</html>{{end}}
+
+{{define "logo"}}<svg class="logo" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="6"/><g fill="currentColor"><path d="M45.5 1h9v18H63L50 33 37 19h8.5z"/><g transform="rotate(120 50 50)"><path d="M45.5 1h9v18H63L50 33 37 19h8.5z"/></g><g transform="rotate(240 50 50)"><path d="M45.5 1h9v18H63L50 33 37 19h8.5z"/></g></g></svg>{{end}}
+
+{{define "rows"}}<ol class="rows">{{range .}}<li class="row">
+ <a href="/{{.Slug}}"><span class="row-t">{{.Title}}</span>{{with .Subtitle}}<span class="row-s">{{.}}</span>{{end}}</a>
+ <span class="row-m">{{if .ObjClass}}<span class="cl c-{{cls .ObjClass}}">{{.ObjClass}}</span>{{end}}{{if .MinLevel}}<span class="lk" title="Level {{.MinLevel}} clearance">L{{.MinLevel}}</span>{{end}}<span class="rt">{{signed .Rating}}</span></span>
+</li>{{end}}</ol>{{end}}
+
+{{define "pager"}}{{if or (gt .Page 1) .More}}<nav class="pager" aria-label="Pages">{{if gt .Page 1}}<a href="{{.Prev}}">Previous</a>{{end}}<span>Page {{.Page}}</span>{{if .More}}<a href="{{.Next}}">Next</a>{{end}}</nav>{{end}}{{end}}

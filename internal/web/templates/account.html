@@ -1,0 +1,25 @@
+{{define "main"}}{{$d := .D}}{{$u := .User}}
+<div class="wrap narrow">
+ {{if $d.Welcome}}<p class="ok" role="status">Clearance granted. Welcome to the Foundation, {{$u.Name}}.{{if ge $u.Level 5}} As the first member of staff you have been seated on the O5 Council.{{end}}</p>{{end}}
+ {{if $d.Saved}}<p class="ok" role="status">Your file has been updated.</p>{{end}}
+ {{with $d.Error}}<p class="err" role="alert">{{.}}</p>{{end}}
+ <section class="idcard" aria-label="Identification">
+  {{template "logo"}}
+  <div>
+   <p class="idcard-k">SCP Foundation · Personnel file</p>
+   <p class="idcard-n">{{$u.Name}}</p>
+   <p class="idcard-l">Level {{$u.Level}} · {{levelName $u.Level}}{{if ge $u.Level 5}} · O5-{{o5n $u.ID}}{{end}}</p>
+   <p class="idcard-d">On file since {{date $u.CreatedAt}}</p>
+  </div>
+ </section>
+ <p class="aside"><a href="/_/user/{{$u.Name}}">Public profile</a> · <a href="/_/new">Start a new page</a></p>
+ <form method="post" action="/_/account" class="form">
+  <label>Biography <textarea name="bio" rows="5" maxlength="2000">{{$u.Bio}}</textarea></label>
+  <fieldset><legend>Change passphrase</legend>
+   <label>Current passphrase <input name="password" type="password" autocomplete="current-password"></label>
+   <label>New passphrase <input name="new_password" type="password" autocomplete="new-password" minlength="10"></label>
+  </fieldset>
+  <button class="btn">Save</button>
+ </form>
+</div>
+{{end}}

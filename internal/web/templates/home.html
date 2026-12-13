@@ -1,0 +1,58 @@
+{{define "main"}}{{$d := .D}}
+<section class="hero">
+ <div class="hero-in">
+  <div class="hero-text">
+   <h1>The Foundation archive</h1>
+   <p class="lede">Files on anomalous objects, entities and phenomena held in containment, with the tales of the people who keep them there. Open to cleared personnel and to you.</p>
+   <form class="hero-find" action="/_/search" role="search">
+    <input name="q" type="search" placeholder="Search {{num $d.Stats.Pages}} files, or enter a number like 173" aria-label="Search the archive" enterkeyhint="search">
+    <button class="btn">Search</button>
+   </form>
+   <dl class="figures">
+    <div><dt>Anomalies</dt><dd>{{num $d.Stats.Items}}</dd></div>
+    <div><dt>Tales</dt><dd>{{num $d.Stats.Tales}}</dd></div>
+    <div><dt>Groups of interest</dt><dd>{{num $d.GoI}}</dd></div>
+    <div><dt>Personnel</dt><dd>{{num $d.Stats.Users}}</dd></div>
+   </dl>
+  </div>
+  <div class="hero-mark" aria-hidden="true">{{template "logo"}}</div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap wide">
+  <h2 class="sec">Series</h2>
+  <ol class="series-grid">{{range $d.Series}}<li><a href="/_/series/{{.Key}}"><b>{{roman .Key}}</b><span>{{.Range}}</span></a></li>{{end}}</ol>
+  <p class="more-links"><a href="/_/series/explained">Explained</a><a href="/_/series/joke">Joke</a><a href="/_/series/decommissioned">Decommissioned</a><a href="/_/series/international">International</a><a href="/_/random" rel="nofollow">Open a random file</a></p>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap wide cols">
+  <div>
+   <h2 class="sec">Highest rated</h2>
+   {{template "rows" $d.Top}}
+   <p class="more"><a href="/_/list/scp">All anomalies by rating</a></p>
+  </div>
+  <div>
+   <h2 class="sec">Newest files</h2>
+   {{template "rows" $d.New}}
+   <p class="more"><a href="/_/list/all?sort=new">Everything, newest first</a></p>
+  </div>
+  <div>
+   <h2 class="sec">Tales</h2>
+   {{template "rows" $d.Tales}}
+   <p class="more"><a href="/_/list/tale">All tales</a></p>
+   {{with $d.Recent}}<h2 class="sec">Edited here</h2>
+   <ol class="rows">{{range .}}{{if le .MinLvl $.Level}}<li class="row"><a href="/{{.Slug}}"><span class="row-t">{{.Title}}</span><span class="row-s">{{.User}} · {{ago .At}}</span></a></li>{{end}}{{end}}</ol>{{end}}
+  </div>
+ </div>
+</section>
+
+{{with $d.Tags}}<section class="band">
+ <div class="wrap wide">
+  <h2 class="sec">Common tags</h2>
+  <ul class="tags big">{{range .}}<li><a href="/_/tag/{{.Tag}}">{{.Tag}} <small>{{num .N}}</small></a></li>{{end}}</ul>
+ </div>
+</section>{{end}}
+{{end}}

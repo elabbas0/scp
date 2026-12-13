@@ -1,0 +1,33 @@
+{{define "head"}}{{with .D.PreviewCSS}}<style>{{.}}</style>{{end}}{{end}}
+{{define "main"}}{{$d := .D}}
+<div class="wrap wide">
+ <h1 class="h">{{if $d.New}}New page: {{$d.Slug}}{{else}}Editing {{$d.Title}}{{end}}</h1>
+ <p class="sub">{{if eq $d.Format "html"}}This page was imported from the SCP Wiki and is edited as HTML. Scripts and frames are removed on save.{{else}}SCP Markdown. See the <a href="/_/help" target="_blank">writing guide</a> for containers, clearance sections and kill agents.{{end}}</p>
+ {{with $d.Error}}<p class="err" role="alert">{{.}}</p>{{end}}
+ {{if $d.Preview}}<section class="preview" aria-label="Preview"><p class="preview-k">Preview · unsaved</p>
+  <article class="page"><div class="page-body">{{$d.Preview}}</div></article></section>{{end}}
+ <form method="post" action="/{{$d.Slug}}/edit" class="editor">
+  <div class="ed-meta">
+   <label>Title <input name="title" value="{{$d.Title}}" required maxlength="200"></label>
+   <label>Subtitle <input name="subtitle" value="{{$d.Subtitle}}" maxlength="200" placeholder="e.g. The Sculpture"></label>
+   {{if or $d.New (ge $.Level 3)}}<label>Kind <select name="kind">{{range $d.Kinds}}<option{{if eq . $d.Kind}} selected{{end}}>{{.}}</option>{{end}}</select></label>{{else}}<input type="hidden" name="kind" value="{{$d.Kind}}">{{end}}
+  </div>
+  <label class="ed-src">Source
+   <textarea name="source" rows="28" spellcheck="true" data-editor>{{$d.Source}}</textarea>
+  </label>
+  <details class="ed-css"{{if $d.CSS}} open{{end}}><summary>Page stylesheet</summary>
+   <p class="hint">CSS here applies to this page only. Selectors are confined to the article; <code>body</code>, <code>:root</code> and <code>#page-content</code> refer to the article itself.</p>
+   <textarea name="css" rows="10" spellcheck="false" class="code">{{$d.CSS}}</textarea>
+  </details>
+  <div class="ed-meta">
+   <label>Tags <input name="tags" value="{{$d.Tags}}" placeholder="euclid humanoid sapient" spellcheck="false"></label>
+   <label>Edit summary <input name="comment" value="{{$d.Comment}}" maxlength="500" placeholder="What changed?"></label>
+  </div>
+  {{if $d.Mod}}<div class="ed-meta">
+   <label>Minimum clearance to view <select name="min_level">{{range seq 0 $.Level}}<option value="{{.}}"{{if eq . $d.MinLevel}} selected{{end}}>Level {{.}} · {{levelName .}}</option>{{end}}</select></label>
+   <label class="check"><input type="checkbox" name="locked"{{if $d.Locked}} checked{{end}}> Locked</label>
+  </div>{{end}}
+  <p class="ed-acts"><button class="btn" name="action" value="save">Save</button> <button class="btn ghost" name="action" value="preview">Preview</button> <a href="/{{if $d.New}}{{else}}{{$d.Slug}}{{end}}">Cancel</a></p>
+ </form>
+</div>
+{{end}}

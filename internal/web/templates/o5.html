@@ -1,0 +1,39 @@
+{{define "main"}}{{$d := .D}}{{$u := .User}}
+<div class="term">
+ <div class="wrap wide">
+  <pre class="term-head">{{if ge $u.Level 5}}O5 COMMAND{{else}}SITE COMMAND{{end}} · SECURE TERMINAL
+CREDENTIALS VERIFIED · {{if ge $u.Level 5}}O5-{{o5n $u.ID}}{{else}}LEVEL 4 · {{$u.Name}}{{end}} · SESSION {{$d.Session}}
+{{$d.Now}}</pre>
+  {{with $d.Notice}}<p class="ok" role="status">Personnel file updated: {{.}}.</p>{{end}}
+  <dl class="figures">
+   <div><dt>Files</dt><dd>{{num $d.Stats.Pages}}</dd></div>
+   <div><dt>Personnel</dt><dd>{{num $d.Stats.Users}}</dd></div>
+   <div><dt>Local edits</dt><dd>{{num $d.Stats.Revisions}}</dd></div>
+   <div><dt>Votes cast</dt><dd>{{num $d.Stats.Votes}}</dd></div>
+  </dl>
+
+  <h2 class="sec" id="personnel">Personnel</h2>
+  <div class="scroll"><table class="grid">
+   <thead><tr><th>Designation</th><th>Clearance</th><th>On file</th><th>Last seen</th><th>Status</th></tr></thead>
+   <tbody>{{range $d.Users}}<tr>
+    <td><a href="/_/user/{{.Name}}">{{.Name}}</a></td>
+    <td>{{if and (ne .ID $u.ID) (or (ge $u.Level 5) (lt .Level 4))}}<form method="post" action="/_/o5/user" class="inline"><input type="hidden" name="id" value="{{.ID}}"><select name="level" aria-label="Clearance for {{.Name}}">{{$cur := .Level}}{{range seq 0 (or (and (ge $u.Level 5) 5) 3)}}<option value="{{.}}"{{if eq . $cur}} selected{{end}}>{{.}} · {{levelName .}}</option>{{end}}</select><button class="btn small">Set</button></form>{{else}}{{.Level}} · {{levelName .Level}}{{end}}</td>
+    <td>{{date .CreatedAt}}</td>
+    <td>{{if .SeenAt}}{{ago .SeenAt}}{{else}}—{{end}}</td>
+    <td>{{if and (ne .ID $u.ID) (or (ge $u.Level 5) (lt .Level 4))}}<form method="post" action="/_/o5/user" class="inline"><input type="hidden" name="id" value="{{.ID}}">{{if .Banned}}<input type="hidden" name="ban" value="0"><button class="btn small ghost">Reinstate</button>{{else}}<input type="hidden" name="ban" value="1"><button class="btn small warn">Suspend</button>{{end}}</form>{{else}}{{if .Banned}}Suspended{{else}}Active{{end}}{{end}}</td>
+   </tr>{{end}}</tbody>
+  </table></div>
+
+  <div class="cols two">
+   <section>
+    <h2 class="sec">Audit log</h2>
+    {{if $d.Audit}}<ol class="log">{{range $d.Audit}}<li><time title="{{datetime .At}}">{{ago .At}}</time> <b>{{.User}}</b> {{.Action}} {{.Target}}{{with .Detail}} <span>({{.}})</span>{{end}}</li>{{end}}</ol>{{else}}<p class="empty">Nothing logged.</p>{{end}}
+   </section>
+   <section>
+    <h2 class="sec">Recent edits</h2>
+    {{if $d.Recent}}<ol class="log">{{range $d.Recent}}<li><time>{{ago .At}}</time> <b>{{.User}}</b> <a href="/{{.Slug}}">{{.Title}}</a> r{{.Rev}}</li>{{end}}</ol>{{else}}<p class="empty">No edits yet.</p>{{end}}
+   </section>
+  </div>
+ </div>
+</div>
+{{end}}
